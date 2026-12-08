@@ -35,25 +35,54 @@ You can also open `frontend/` with VS Code Live Server (port 5501); `api.js` the
 ## 2. Folder structure
 
 ```
-chitkara-carpool/
-├── frontend/                 <- your original pages (HTML/CSS/JS), now calling the API
-│   ├── api.js                <- NEW: one file that talks to the backend
-│   ├── admin.html            <- NEW: admin panel
-│   └── index/signup/forgot/dashboard/postride/ride/myride/profile/payment/setting ...
-└── backend/                  <- NEW
-    ├── server.js             <- entry point
-    ├── seed.js               <- demo data
-    ├── .env                  <- secrets/config (never commit)
-    ├── config/db.js          <- MongoDB connection
-    ├── models/               <- MongoDB schemas: User, Ride, Booking, PaymentMethod
-    ├── routes/               <- URL -> controller mapping (+ which middleware protects it)
-    ├── controllers/          <- the actual logic
-    ├── middleware/           <- auth.js (JWT + roles), upload.js (Multer), errorHandler.js
-    ├── utils/                <- small helpers
-    └── uploads/profiles/     <- profile photos saved by Multer
-```
 
-This is the **MVC-style pattern**: Model (schema) – Controller (logic) – Routes (URLs); the "View" is the frontend.
+chitkara-carpool/
+│
+├── frontend/                    # Original HTML, CSS and JavaScript frontend
+│   ├── api.js
+│   ├── admin.html
+│   ├── index.html
+│   ├── dashboard.html
+│   └── Other HTML, CSS and JS files
+│
+├── frontend-react/               # React JS frontend (Vite)
+│   ├── public/
+│   ├── src/
+│   │   ├── assets/
+│   │   ├── App.jsx
+│   │   ├── Dashboard.jsx
+│   │   ├── Login.jsx
+│   │   ├── Signup.jsx
+│   │   ├── PostRide.jsx
+│   │   ├── RideDetails.jsx
+│   │   ├── MyRides.jsx
+│   │   ├── Profile.jsx
+│   │   ├── Settings.jsx
+│   │   ├── Payment.jsx
+│   │   └── api.js
+│   ├── package.json
+│   ├── vite.config.js
+│   └── index.html
+│
+├── backend/                      # Node.js + Express.js backend
+│   ├── config/
+│   │   └── db.js
+│   ├── controllers/
+│   ├── middleware/
+│   ├── models/
+│   ├── routes/
+│   ├── utils/
+│   ├── uploads/
+│   │   └── profiles/
+│   ├── server.js
+│   ├── seed.js
+│   ├── package.json
+│   └── .env.example
+│
+├── .gitignore
+├── package.json
+├── README.md
+└── README-REACT-SETUP.md
 
 ---
 
