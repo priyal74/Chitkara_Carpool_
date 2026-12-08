@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin Panel | Chitkara Carpool</title>
+<style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Inter, Arial, sans-serif; background: #f3f4f6; color: #111827; }
+    header { background: #111827; color: #fff; padding: 16px 28px; display: flex; justify-content: space-between; align-items: center; }
+    header h1 { margin: 0; font-size: 20px; }
+    header button { background: #ef4444; color: #fff; border: 0; padding: 8px 16px; border-radius: 8px; cursor: pointer; font-weight: 600; }
+    main { max-width: 1100px; margin: 24px auto; padding: 0 16px; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-bottom: 24px; }
+    .stat { background: #fff; border-radius: 14px; padding: 18px; box-shadow: 0 2px 8px rgba(0,0,0,.06); }
+    .stat span { display: block; font-size: 13px; color: #6b7280; }
+    .stat strong { font-size: 28px; }
+    section { background: #fff; border-radius: 14px; padding: 18px; margin-bottom: 24px; box-shadow: 0 2px 8px rgba(0,0,0,.06); overflow-x: auto; }
+    h2 { margin: 0 0 12px; font-size: 18px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid #e5e7eb; white-space: nowrap; }
+    th { color: #6b7280; font-weight: 600; }
+    .del { background: #fee2e2; color: #b91c1c; border: 0; padding: 6px 12px; border-radius: 8px; cursor: pointer; font-weight: 600; }
+    .badge { padding: 2px 10px; border-radius: 999px; font-size: 12px; background: #e0e7ff; color: #3730a3; }
+    .badge.admin { background: #fef3c7; color: #92400e; }
+    #denied { display: none; max-width: 500px; margin: 80px auto; background: #fff; padding: 30px; border-radius: 14px; text-align: center; }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Admin Panel</h1>
+    <div>
+        <a href="dashboard.html" style="color:#fff;margin-right:16px;">Dashboard</a>
+        <button onclick="CarpoolAPI.clearSession(); location.href='index.html';">Logout</button>
+    </div>
+</header>
+
+<div id="denied">
+    <h2>Access denied</h2>
+    <p id="deniedText">Only administrators can open this page.</p>
+    <a href="dashboard.html">Back to dashboard</a>
+</div>
+
+<main id="content">
+    <div class="stats" id="stats"></div>
+
+    <section>
+        <h2>Users</h2>
+        <table>
+            <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Joined</th><th></th></tr></thead>
+            <tbody id="usersBody"></tbody>
+        </table>
+    </section>
+
+    <section>
+        <h2>All rides</h2>
+        <table>
+            <thead><tr><th>Driver</th><th>Route</th><th>Date</th><th>Seats left</th><th>Price</th><th>Status</th><th></th></tr></thead>
+            <tbody id="ridesBody"></tbody>
+        </table>
+    </section>
+</main>
+
+<script src="api.js"></script>
+<script>
+/*
+   ADMIN PANEL
+   The check below only hides the page for normal students (UX).
+   The REAL protection is on the server: every /api/admin/* route runs
+   protect -> authorize("admin"), so a student gets 403 even if they
+   call the API directly.
+*/
+
+function cell(text) {
+    const td = document.createElement("td");
+    td.textContent = text;           // textContent (not innerHTML) => no XSS from user data
+    return td;
+}
+
+function deleteButton(label, handler) {
+    const td = document.createElement("td");
+    const btn = document.createElement("button");
+    btn.className = "del";
+    btn.textContent = label;
+    btn.addEventListener("click", handler);
+    td.appendChild(btn);
+    return td;
+}
+
+async function loadAdmin() {
+
+    const me = CarpoolAPI.getUser();
+
+    if (!me || me.role !== "admin") {
+        document.getElementById("content").style.display = "none";
+        document.getElementById("denied").style.display = "block";
+        return;
+    }
+
+    try {
+
+        const results = await Promise.all([
+            CarpoolAPI.adminStats(),
+            CarpoolAPI.adminUsers(),
+            CarpoolAPI.adminRides()
+        ]);
+
+        const stats = results[0];
+        const users = results[1];
+        const rides = results[2];
+
+        const statsBox = document.getElementById("stats");
+        statsBox.innerHTML = "";
+        [["Users", stats.users], ["Rides", stats.rides], ["Active rides", stats.activeRides], ["Bookings", stats.bookings]]
+            .forEach(function (item) {
+                const div = document.createElement("div");
+                div.className = "stat";
+                const label = document.createElement("span");
+                label.textContent = item[0];
+                const value = document.createElement("strong");
+                value.textContent = item[1];
+                div.appendChild(label);
+                div.appendChild(value);
+                statsBox.appendChild(div);
+            });
+
+        const usersBody = document.getElementById("usersBody");
+        usersBody.innerHTML = "";
+        users.forEach(function (u) {
+            const tr = document.createElement("tr");
+            tr.appendChild(cell(u.name));
+            tr.appendChild(cell(u.email));
+            const roleTd = document.createElement("td");
+            const badge = document.createElement("span");
+            badge.className = "badge" + (u.role === "admin" ? " admin" : "");
+            badge.textContent = u.role;
+            roleTd.appendChild(badge);
+            tr.appendChild(roleTd);
+            tr.appendChild(cell(new Date(u.createdAt).toLocaleDateString()));
+            if (u.role === "admin") {
+                tr.appendChild(cell(""));
+            } else {
+                tr.appendChild(deleteButton("Delete", async function () {
+                    if (!confirm("Delete " + u.name + " and all their rides, bookings and payments?")) return;
+                    try {
+                        await CarpoolAPI.adminDeleteUser(u.id);
+                        loadAdmin();
+                    } catch (error) {
+                        showMessage(error.message);
+                    }
+                }));
+            }
+            usersBody.appendChild(tr);
+        });
+
+        const ridesBody = document.getElementById("ridesBody");
+        ridesBody.innerHTML = "";
+        rides.forEach(function (r) {
+            const tr = document.createElement("tr");
+            tr.appendChild(cell(r.driverName));
+            tr.appendChild(cell(r.pickup + " → " + r.destination));
+            tr.appendChild(cell(r.date + " " + r.time));
+            tr.appendChild(cell(r.seatsLeft + " / " + r.totalSeats));
+            tr.appendChild(cell("₹" + r.price));
+            tr.appendChild(cell(r.status));
+            tr.appendChild(deleteButton("Delete", async function () {
+                if (!confirm("Delete this ride and its bookings?")) return;
+                try {
+                    await CarpoolAPI.adminDeleteRide(r.id);
+                    loadAdmin();
+                } catch (error) {
+                    showMessage(error.message);
+                }
+            }));
+            ridesBody.appendChild(tr);
+        });
+
+    } catch (error) {
+        document.getElementById("content").style.display = "none";
+        document.getElementById("deniedText").textContent = error.message;
+        document.getElementById("denied").style.display = "block";
+    }
+}
+
+loadAdmin();
+</script>
+</body>
+</html>

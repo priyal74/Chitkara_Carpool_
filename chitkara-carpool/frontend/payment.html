@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Payment Methods - Chitkara Carpool</title>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <link
+        rel="stylesheet"
+        href="payment.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="theme.css"
+    >
+
+</head>
+
+
+<body>
+
+
+<div class="dashboard">
+
+
+    <!-- =========================================
+         SIDEBAR
+    ========================================== -->
+
+    <aside class="sidebar">
+
+
+        <div class="sidebar-logo">
+
+            <div class="logo-box">
+                C
+            </div>
+
+            <div class="logo-name">
+
+                <strong>
+                    Chitkara
+                </strong>
+
+                <span>
+                    Carpool
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <nav class="sidebar-nav">
+
+
+            <a
+                href="dashboard.html"
+                class="sidebar-item"
+            >
+                <span>⌂</span>
+                Home
+            </a>
+
+
+            <a
+                href="dashboard.html#findRide"
+                class="sidebar-item"
+            >
+                <span>⌕</span>
+                Find a Ride
+            </a>
+
+
+            <a
+                href="postride.html"
+                class="sidebar-item"
+            >
+                <span>+</span>
+                Post a Ride
+            </a>
+
+
+            <a
+                href="myride.html"
+                class="sidebar-item"
+            >
+                <span>▣</span>
+                My Rides
+            </a>
+
+
+            <a
+                href="#"
+                class="sidebar-item"
+            >
+                <span>▢</span>
+                Messages
+            </a>
+
+
+            <a
+                href="#"
+                class="sidebar-item"
+            >
+                <span>♧</span>
+                Notifications
+            </a>
+
+
+            <a
+                href="profile.html"
+                class="sidebar-item"
+            >
+                <span>♙</span>
+                Profile
+            </a>
+
+
+            <a
+                href="setting.html"
+                class="sidebar-item"
+            >
+                <span>⚙</span>
+                Settings
+            </a>
+
+
+        </nav>
+
+
+        <!-- SAFETY -->
+
+        <div class="safety-card">
+
+            <div class="safety-circle">
+                ✓
+            </div>
+
+            <h3>
+                Travel Safe
+            </h3>
+
+            <p>
+                Your safety is our priority.
+                Follow guidelines and travel
+                with peace of mind.
+            </p>
+
+            <a href="#">
+                Know More →
+            </a>
+
+        </div>
+
+
+        <button
+            class="sidebar-logout"
+            onclick="logout()"
+        >
+            ↪ &nbsp; Logout
+        </button>
+
+
+    </aside>
+
+
+
+    <!-- =========================================
+         MAIN
+    ========================================== -->
+
+    <main class="main-area">
+
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+
+            <div class="page-title">
+                Payment Methods
+            </div>
+
+
+            <div class="top-user">
+
+
+                <div
+                    class="profile-avatar"
+                    id="profileAvatar"
+                >
+                    S
+                </div>
+
+
+                <div>
+
+                    <strong id="userName">
+                        Student
+                    </strong>
+
+                    <span>
+                        Chitkara Student
+                    </span>
+
+                </div>
+
+
+                <button
+                    class="top-logout"
+                    onclick="logout()"
+                >
+                    ↪ Logout
+                </button>
+
+
+            </div>
+
+
+        </header>
+
+
+
+        <!-- =====================================
+             CONTENT
+        ====================================== -->
+
+        <div class="content">
+
+
+            <div class="page-heading">
+
+                <span>
+                    PAYMENTS
+                </span>
+
+                <h1>
+                    Payment Methods
+                </h1>
+
+                <p>
+                    Manage your payment methods for
+                    Chitkara Carpool rides.
+                </p>
+
+            </div>
+
+
+
+            <!-- PAYMENT CARD -->
+
+            <section class="payment-card">
+
+
+                <div class="card-heading">
+
+                    <div class="heading-icon">
+                        ₹
+                    </div>
+
+                    <div>
+
+                        <h2>
+                            Your Payment Methods
+                        </h2>
+
+                        <p>
+                            Add a payment method to make
+                            ride payments easier.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- SAVED METHODS -->
+
+                <div
+                    id="paymentMethods"
+                    class="payment-methods"
+                >
+
+                    <!-- JavaScript will add
+                         saved methods here -->
+
+                </div>
+
+
+
+                <!-- EMPTY STATE -->
+
+                <div
+                    id="emptyPayment"
+                    class="empty-payment"
+                >
+
+                    <div class="empty-icon">
+                        ₹
+                    </div>
+
+                    <h3>
+                        No payment methods yet
+                    </h3>
+
+                    <p>
+                        Add UPI or a card to manage
+                        your ride payments.
+                    </p>
+
+                </div>
+
+
+                <!-- ADD BUTTON -->
+
+                <button
+                    class="add-payment-button"
+                    onclick="openPaymentModal()"
+                >
+                    + Add Payment Method
+                </button>
+
+
+            </section>
+
+
+
+            <!-- INFO -->
+
+            <section class="info-card">
+
+                <div class="info-icon">
+                    ✓
+                </div>
+
+                <div>
+
+                    <h3>
+                        Secure Payments
+                    </h3>
+
+                    <p>
+                        Your payment information is stored
+                        locally on your device for this
+                        frontend project. No real payment
+                        is processed.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+        </div>
+
+
+    </main>
+
+
+</div>
+
+
+
+<!-- =========================================
+     ADD PAYMENT MODAL
+========================================== -->
+
+<div
+    id="paymentModal"
+    class="modal-overlay"
+>
+
+
+    <div class="payment-modal">
+
+
+        <button
+            class="close-modal"
+            onclick="closePaymentModal()"
+        >
+            ×
+        </button>
+
+
+        <h2>
+            Add Payment Method
+        </h2>
+
+        <p>
+            Choose how you want to pay.
+        </p>
+
+
+
+        <!-- PAYMENT TYPE -->
+
+        <div class="payment-types">
+
+
+            <button
+                class="payment-type active"
+                onclick="selectPaymentType('upi')"
+                id="upiButton"
+            >
+
+                <span>
+                    UPI
+                </span>
+
+                <small>
+                    Pay using UPI
+                </small>
+
+            </button>
+
+
+            <button
+                class="payment-type"
+                onclick="selectPaymentType('card')"
+                id="cardButton"
+            >
+
+                <span>
+                    💳 Card
+                </span>
+
+                <small>
+                    Debit / Credit Card
+                </small>
+
+            </button>
+
+
+        </div>
+
+
+
+        <!-- UPI FORM -->
+
+        <form
+            id="upiForm"
+            onsubmit="saveUPI(event)"
+        >
+
+            <label>
+                UPI ID
+            </label>
+
+            <input
+                type="text"
+                id="upiId"
+                placeholder="example@upi"
+                required
+            >
+
+
+            <button
+                type="submit"
+                class="save-button"
+            >
+                Save UPI
+            </button>
+
+        </form>
+
+
+
+        <!-- CARD FORM -->
+
+        <form
+            id="cardForm"
+            class="hidden"
+            onsubmit="saveCard(event)"
+        >
+
+            <label>
+                Card Holder Name
+            </label>
+
+            <input
+                type="text"
+                id="cardName"
+                placeholder="Enter card holder name"
+                required
+            >
+
+
+            <label>
+                Card Number
+            </label>
+
+            <input
+                type="text"
+                id="cardNumber"
+                placeholder="1234 5678 9012 3456"
+                maxlength="19"
+                required
+            >
+
+
+            <div class="card-row">
+
+
+                <div>
+
+                    <label>
+                        Expiry
+                    </label>
+
+                    <input
+                        type="text"
+                        id="cardExpiry"
+                        placeholder="MM/YY"
+                        required
+                    >
+
+                </div>
+
+
+                <div>
+
+                    <label>
+                        CVV
+                    </label>
+
+                    <input
+                        type="password"
+                        id="cardCVV"
+                        placeholder="***"
+                        maxlength="3"
+                        required
+                    >
+
+                </div>
+
+
+            </div>
+
+
+            <button
+                type="submit"
+                class="save-button"
+            >
+                Save Card
+            </button>
+
+        </form>
+
+
+    </div>
+
+</div>
+
+
+
+<script src="api.js"></script>
+<script src="payment.js"></script>
+
+<script src="theme.js"></script>
+
+
+</body>
+
+</html>

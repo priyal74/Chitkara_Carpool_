@@ -1,0 +1,76 @@
+
+:root {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  min-width: 320px;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  cursor: pointer;
+}
+/* DARK MODE TEXT VISIBILITY FIX */
+
+html[data-theme="dark"] .settings-page,
+html[data-theme="dark"] .page {
+  color: #f4effa;
+}
+
+html[data-theme="dark"] .settings-page .settings-welcome-card,
+html[data-theme="dark"] .settings-page .settings-main-layout,
+html[data-theme="dark"] .settings-page .settings-preference-row {
+  color: #252033;
+}
+
+html[data-theme="dark"] .settings-page .settings-welcome-card h2,
+html[data-theme="dark"] .settings-page .settings-welcome-card p,
+html[data-theme="dark"] .settings-page .settings-preference-row strong,
+html[data-theme="dark"] .settings-page .settings-preference-row p {
+  color: #252033;
+}
+
+html[data-theme="dark"] .settings-page input,
+html[data-theme="dark"] .settings-page select,
+html[data-theme="dark"] .settings-page textarea {
+  color: #252033;
+}
+
+html[data-theme="dark"] .settings-page input::placeholder,
+html[data-theme="dark"] .settings-page textarea::placeholder {
+  color: #777080;
+}
